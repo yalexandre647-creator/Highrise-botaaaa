@@ -301,7 +301,7 @@ class Bot(BaseBot):
 
                 self.current_bot_emote = random_emote["emote"]
                 self.current_bot_emote_duration = float(
-                    random_emote.get("duration", 3)
+                    random_emote.get("duration", 1)
                 )
 
                 await self.highrise.send_emote(
