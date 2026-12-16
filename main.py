@@ -282,50 +282,49 @@ class Bot(BaseBot):
                 await asyncio.sleep(2)
 
     
-async def random_dance_loop(self):
-    """Ejecuta bailes aleatorios continuos únicamente para el bot."""
-    public_emotes = [
-        emote for emote in self.emotes_list
-        if isinstance(emote, dict)
-        and emote.get("auth") == "public"
-        and isinstance(emote.get("emote"), str)
-    ]
+    async def random_dance_loop(self):
+        """Ejecuta bailes aleatorios continuos únicamente para el bot."""
+        public_emotes = [
+            emote for emote in self.emotes_list
+            if isinstance(emote, dict)
+            and emote.get("auth") == "public"
+            and isinstance(emote.get("emote"), str)
+        ]
 
-    if not public_emotes:
-        print("No hay emotes públicos válidos para el baile automático.")
-        return
+        if not public_emotes:
+            print("No hay emotes públicos válidos para el baile automático.")
+            return
 
-    while True:
-        try:
-            random_emote = choice(public_emotes)
+        while True:
+            try:
+                random_emote = choice(public_emotes)
 
-            self.current_bot_emote = random_emote["emote"]
-            self.current_bot_emote_duration = float(
-                random_emote.get("duration", 3)
-            )
+                self.current_bot_emote = random_emote["emote"]
+                self.current_bot_emote_duration = float(
+                    random_emote.get("duration", 3)
+                )
 
-            await self.highrise.send_emote(
-                self.current_bot_emote,
-                self.bot_id
-            )
+                await self.highrise.send_emote(
+                    self.current_bot_emote,
+                    self.bot_id
+                )
 
-            wait_time = max(
-                0.1,
-                self.current_bot_emote_duration - 0.25
-            )
+                wait_time = max(
+                    0.1,
+                    self.current_bot_emote_duration - 0.25
+                )
 
-            await asyncio.sleep(wait_time)
+                await asyncio.sleep(wait_time)
 
-        except asyncio.CancelledError:
-            break
+            except asyncio.CancelledError:
+                break
 
-        except Exception as e:
-            print(f"Error en el baile del bot: {e}")
-            await asyncio.sleep(2)
-
+            except Exception as e:
+                print(f"Error en el baile del bot: {e}")
+                await asyncio.sleep(2)
 
     async def follow_owner_loop(self):
-        """Bucle para hacer que el bot siga la posiciÃ³n del dueÃ±o."""
+        """Bucle para hacer que el bot siga la posición del dueño."""
         while self.following:
             try:
                 owner_pos = await self.get_user_position(self.owner_id)
