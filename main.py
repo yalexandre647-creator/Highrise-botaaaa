@@ -311,7 +311,7 @@ class Bot(BaseBot):
 
                 wait_time = max(
                     0.1,
-                    self.current_bot_emote_duration - 0.25
+                    self.current_bot_emote_duration - 0.6
                 )
 
                 await asyncio.sleep(wait_time)
